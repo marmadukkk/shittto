@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шпора ИРВР ВР-41</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111317;color:#e6e8ec;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:10px 10px 40px}
+.top{position:sticky;top:0;background:#111317ee;backdrop-filter:blur(6px);padding:8px 0;z-index:10;border-bottom:1px solid #262a33}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1;padding:9px;border:1px solid #2e3440;background:#1a1e26;color:#cfd4dc;border-radius:8px;font-weight:600;font-size:14px}
+.tabs button.on{background:#2e7d32;border-color:#2e7d32;color:#fff}
+input{width:100%;padding:9px 12px;border-radius:8px;border:1px solid #2e3440;background:#1a1e26;color:#fff;font-size:15px}
+.nums{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.nums a{padding:5px 9px;background:#1c212b;color:#cfd4dc;text-decoration:none;border-radius:6px;font-size:13px;border:1px solid #2a303c}
+.nums a.sk{opacity:.35;text-decoration:line-through}
+.card{background:#181c23;border:1px solid #282e3a;border-radius:10px;padding:12px;margin:10px 0}
+.card.skip{opacity:.5}
+.ct,.th{font-weight:700;font-size:16px;color:#fff;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.cb,.q,.p{margin-top:6px;color:#d6dae2}
+.q,.p{padding-top:6px;border-top:1px solid #232834}
+.tag{display:inline-block;background:#263238;color:#80cbc4;font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;margin-right:4px}
+.ptag{background:#2e2438;color:#ce93d8}
+.bad{background:#8e2424;color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
+code{background:#232834;color:#ffd54f;padding:1px 5px;border-radius:4px;font-size:13.5px;font-family:ui-monospace,monospace}
+pre{background:#0d1015;border:1px solid #262c38;color:#c5e1a5;padding:8px 10px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.35;margin:6px 0 0;font-family:ui-monospace,monospace}
+.hide{display:none}
+</style></head><body>
+<div class="top">
+  <div class="tabs">
+    <button id="tMin" class="on" onclick="show('min')">Минимум (14)</button>
+    <button id="tB" onclick="show('bil')">Билеты (1–25)</button>
+  </div>
+  <input id="q" placeholder="Поиск: XSD, sticky, 15, fetch..." oninput="filt()">
+</div>
+
+<div id="sec-min"><div class="card" data-q="1. ux vs ui и figma"><div class="ct">1. UX vs UI и Figma</div><div class="cb"><b>UX</b> — удобство, логика и путь пользователя. <b>UI</b> — визуал (цвета, шрифты, кнопки, отступы).<br>Прототип в Figma нужен до верстки, чтобы проверить UX и согласовать экран — править макет в разы дешевле, чем переписывать код.</div></div><div class="card" data-q="2. семантика html5"><div class="ct">2. Семантика HTML5</div><div class="cb"><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> описывают смысл блоков, а не просто «коробки» как <code>&lt;div&gt;</code>.<br><b>SEO:</b> поисковики понимают структуру. <b>Доступность (a11y):</b> скринридеры умеют прыгать сразу к меню или контенту.</div></div><div class="card" data-q="3. css box model и border-box"><div class="ct">3. CSS Box Model и border-box</div><div class="cb">4 слоя: <code>content</code> → <code>padding</code> → <code>border</code> → <code>margin</code>.<br><code>box-sizing: border-box</code> включает padding и border внутрь заданной <code>width</code> — верстка не разъезжается.</div></div><div class="card" data-q="4. адаптив (@media и mobile first)"><div class="ct">4. Адаптив (@media и Mobile First)</div><div class="cb"><b>Mobile First:</b> сначала базовые стили для мобилки, потом расширяем через <code>@media (min-width: ...)</code>.<br>Пример &lt;768px:<pre>@media (max-width: 768px) {
+  .container { width: 100%; }
+}</pre></div></div><div class="card" data-q="5. gitflow и коммиты"><div class="ct">5. GitFlow и коммиты</div><div class="cb">В одной ветке <code>main</code> легко сломать прод. <b>GitFlow</b> делит ветки: <code>main</code> (релизы), <code>develop</code> (разработка), <code>feature/*</code>, <code>hotfix/*</code>.<br>Осмысленные коммиты дают понятную историю и быстрый откат багов.</div></div><div class="card" data-q="6. xml vs json"><div class="ct">6. XML vs JSON</div><div class="cb"><b>XML</b> — теги и атрибуты, многословный, нужен DOMParser.<br><b>JSON</b> — ключ:значение, компактнее, нативно парсится в JS (<code>JSON.parse</code> / <code>JSON.stringify</code>) — поэтому стандарт для AJAX.</div></div><div class="card" data-q="7. dtd и xsd схемы"><div class="ct">7. DTD и XSD схемы</div><div class="cb">Описывают допустимую структуру XML (теги, порядок, типы). При нарушении схемы валидатор выдаст ошибку (XML невалиден).<br><b>XSD</b> круче DTD: сам на XML и знает строгие типы (<code>integer</code>, <code>date</code>, диапазоны).</div></div><div class="card" data-q="8. var / let / const и hoisting"><div class="ct">8. var / let / const и hoisting</div><div class="cb"><code>var</code> — функциональная область + <b>hoisting</b> (всплывает со значением <code>undefined</code> → баги).<br><code>let</code> / <code>const</code> — блочная область <code>{}</code>, до объявления лежат в TDZ (<code>ReferenceError</code>). <code>const</code> запрещает переприсваивание ссылки.</div></div><div class="card" data-q="9. dom и защита от xss"><div class="ct">9. DOM и защита от XSS</div><div class="cb"><code>getElementById('x')</code> — только по id. <code>querySelector('#x .a')</code> — любой CSS-селектор (первый элемент).<br><b>XSS:</b> использовать <code>textContent</code> / <code>innerText</code> (экранируют теги), а не <code>innerHTML</code> (выполнит <code>&lt;img onerror=...&gt;</code>).</div></div><div class="card" data-q="10. всплытие и делегирование"><div class="ct">10. Всплытие и делегирование</div><div class="cb"><b>Event bubbling:</b> событие на дочернем элементе всплывает вверх к родителю и <code>document</code>.<br><b>Делегирование:</b> 1 обработчик на родителе + <code>e.target.closest('li')</code>. Меньше памяти + работает на динамически добавленных элементах.</div></div><div class="card" data-q="11. bom и localstorage"><div class="ct">11. BOM и localStorage</div><div class="cb"><code>window.location</code> — текущий URL, редирект, reload, hash.<br><code>localStorage</code> (~5 МБ, строки) живёт даже после закрытия браузера; <code>sessionStorage</code> очищается при закрытии вкладки.</div></div><div class="card" data-q="12. jquery vs vanilla js"><div class="ct">12. jQuery vs Vanilla JS</div><div class="cb">Плюсы jQuery: короткие селекторы и цепочки (<code>$('.btn').hide()</code>), готовые анимации (<code>slideDown</code>), простой <code>$.getJSON()</code>.<br>Без jQuery лучше в современных SPA (React/Vue) и простых сайтах — нативный ES6 (<code>querySelector</code>, <code>fetch</code>, <code>classList</code>) уже всё умеет.</div></div><div class="card" data-q="13. ajax, fetch api и promise"><div class="ct">13. AJAX, Fetch API и Promise</div><div class="cb"><b>Promise</b> — объект будущего результата (<code>pending</code> → <code>fulfilled</code> / <code>rejected</code>). <code>.then()</code> / <code>async-await</code> ждут ответ без блокировки UI.<pre>fetch('data.json')
+  .then(r => r.json())
+  .then(data => console.log(data))
+  .catch(console.error);</pre></div></div><div class="card" data-q="14. архитектура spa"><div class="ct">14. Архитектура SPA</div><div class="cb">Загружается один <code>index.html</code>, экраны переключает JS без перезагрузки.<br>Роутинг: <b>Hash</b> (<code>location.hash</code> + <code>hashchange</code>, вида <code>#cart</code>) или <b>History API</b> (<code>history.pushState</code> + <code>popstate</code>, чистые URL).</div></div></div>
+
+<div id="sec-bil" class="hide">
+  <div class="nums"><a href="#b1" class="">1</a><a href="#b2" class="">2</a><a href="#b3" class="sk">3</a><a href="#b4" class="">4</a><a href="#b5" class="">5</a><a href="#b6" class="">6</a><a href="#b7" class="sk">7</a><a href="#b8" class="">8</a><a href="#b9" class="">9</a><a href="#b10" class="">10</a><a href="#b11" class="">11</a><a href="#b12" class="">12</a><a href="#b13" class="">13</a><a href="#b14" class="">14</a><a href="#b15" class="">15</a><a href="#b16" class="">16</a><a href="#b17" class="">17</a><a href="#b18" class="">18</a><a href="#b19" class="">19</a><a href="#b20" class="">20</a><a href="#b21" class="">21</a><a href="#b22" class="">22</a><a href="#b23" class="">23</a><a href="#b24" class="">24</a><a href="#b25" class="">25</a></div>
+  
+    <div class="card ticket " id="b1" data-q="билет 1 auto layout в figma label vs placeholder wireframe главной в figma">
+      <div class="th"><span>Билет №1</span></div>
+      <div class="q"><span class="tag">В1</span> <b>Auto Layout в Figma:</b> Аналог Flexbox: сам выстраивает элементы в строку/колонку с <code>gap</code> и <code>padding</code>. Кнопка сама растягивается под текст.</div>
+      <div class="q"><span class="tag">В26</span> <b>Label vs Placeholder:</b> <code>&lt;label&gt;</code> виден всегда, фокусирует инпут по клику, читается скринридером. <code>placeholder</code> исчезает при вводе — нельзя заменять им label (ломает a11y и UX).</div>
+      <div class="p"><span class="tag ptag">П1</span> <b>Wireframe главной в Figma:</b> Header + Main + Footer, 3 компонента (кнопка, карточка, инпут), сгруппировать в Frame (F) + Auto Layout (Shift+A).</div>
+    </div>
+    <div class="card ticket " id="b2" data-q="билет 2 design system &amp;lt;fieldset&amp;gt; и &amp;lt;legend&amp;gt; адаптация макета под 375px в figma">
+      <div class="th"><span>Билет №2</span></div>
+      <div class="q"><span class="tag">В2</span> <b>Design System:</b> Единая система дизайна: <b>токены</b> (цвета, шрифты, отступы), <b>гайдлайны</b> (правила) и <b>библиотека компонентов</b> (кнопки, поля, карточки).</div>
+      <div class="q"><span class="tag">В27</span> <b>&lt;fieldset&gt; и &lt;legend&gt;:</b> <code>&lt;fieldset&gt;</code> группирует связанные radio/checkbox, <code>&lt;legend&gt;</code> — заголовок группы. Скринридер озвучивает заголовок перед вариантами.</div>
+      <div class="p"><span class="tag ptag">П2</span> <b>Адаптация макета под 375px в Figma:</b> Frame 375px, блоки в 1 колонку, читаемый шрифт ≥14px, рядом Desktop и Mobile на одном листе.</div>
+    </div>
+    <div class="card ticket skip" id="b3" data-q="билет 3 mockup vs prototype responsive images (srcset, sizes) не тянуть — html5 + w3c validator">
+      <div class="th"><span>Билет №3</span><span class="bad">НЕ ТЯНУТЬ</span></div>
+      <div class="q"><span class="tag">В3</span> <b>Mockup vs Prototype:</b> <b>Mockup</b> — статичная картинка. <b>Prototype</b> — кликабельный макет с переходами. Нужен до верстки для проверки UX.</div>
+      <div class="q"><span class="tag">В28</span> <b>Responsive Images (srcset, sizes):</b> <code>srcset</code> даёт список картинок разной ширины/плотности (<code>1x/2x</code> или <code>400w/800w</code>), <code>sizes</code> — размер на экране. Браузер сам качает оптимальную под DPR/ширину.</div>
+      <div class="p"><span class="tag ptag">П3</span> <b>НЕ ТЯНУТЬ — HTML5 + W3C Validator:</b> header/nav/main/footer + меню из 3 пунктов + h1/p.</div>
+    </div>
+    <div class="card ticket " id="b4" data-q="билет 4 font pairing, гротеск vs антиква block vs inline vs inline-block статья с якорной навигацией">
+      <div class="th"><span>Билет №4</span></div>
+      <div class="q"><span class="tag">В4</span> <b>Font pairing, гротеск vs антиква:</b> Сочетание 1–2 шрифтов (заголовок + текст). <b>Гротеск</b> (sans-serif: Roboto, Inter) без засечек — лучше для экранов; <b>Антиква</b> (serif: Times) с засечками — для печати.</div>
+      <div class="q"><span class="tag">В29</span> <b>block vs inline vs inline-block:</b> <code>block</code> — на всю строку, принимает width/height. <code>inline</code> — в тексте, width/height не работают. <code>inline-block</code> — в одну строку, но принимает width/height и padding.</div>
+      <div class="p"><span class="tag ptag">П4</span> <b>Статья с якорной навигацией:</b> strong/em, оглавление со ссылками #s1, id=&#x27;s1&#x27; у секций, внешняя ссылка target=&#x27;_blank&#x27;.<pre>&lt;nav&gt;&lt;a href=&quot;#s1&quot;&gt;Раздел 1&lt;/a&gt;&lt;/nav&gt;
+&lt;section id=&quot;s1&quot;&gt;&lt;h2&gt;Раздел 1&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Важно&lt;/strong&gt; &lt;em&gt;текст&lt;/em&gt;&lt;/p&gt;&lt;/section&gt;
+&lt;a href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Внешняя&lt;/a&gt;</pre></div>
+    </div>
+    <div class="card ticket " id="b5" data-q="билет 5 whitespace (воздух) flex gap карта изображения &lt;map&gt;/&lt;area&gt;">
+      <div class="th"><span>Билет №5</span></div>
+      <div class="q"><span class="tag">В5</span> <b>Whitespace (воздух):</b> Пустое пространство вокруг и между блоками. Снижает визуальный шум, группирует связанное и выделяет главный элемент (CTA).</div>
+      <div class="q"><span class="tag">В30</span> <b>Flex gap:</b> <code>gap</code> ставит промежутки только <b>между</b> элементами (не по краям). Раньше делали margin детям + отрицательный margin родителю.</div>
+      <div class="p"><span class="tag ptag">П5</span> <b>Карта изображения &lt;map&gt;/&lt;area&gt;:</b> img с alt и usemap, 3 области area с alert или якорем.<pre>&lt;img src=&quot;pic.png&quot; alt=&quot;Схема&quot; usemap=&quot;#m1&quot; width=&quot;300&quot; height=&quot;200&quot;&gt;
+&lt;map name=&quot;m1&quot;&gt;
+  &lt;area shape=&quot;rect&quot; coords=&quot;0,0,100,200&quot; href=&quot;#s1&quot; alt=&quot;1&quot; onclick=&quot;alert(1)&quot;&gt;
+  &lt;area shape=&quot;circle&quot; coords=&quot;150,100,40&quot; href=&quot;#s2&quot; alt=&quot;2&quot; onclick=&quot;alert(2)&quot;&gt;
+  &lt;area shape=&quot;rect&quot; coords=&quot;200,0,300,200&quot; href=&quot;#s3&quot; alt=&quot;3&quot; onclick=&quot;alert(3)&quot;&gt;
+&lt;/map&gt;</pre></div>
+    </div>
+    <div class="card ticket " id="b6" data-q="билет 6 визуальная иерархия well-formedness xml таблица расписания (colspan/rowspan)">
+      <div class="th"><span>Билет №6</span></div>
+      <div class="q"><span class="tag">В6</span> <b>Визуальная иерархия:</b> Порядок считывания экрана. Инструменты: размер шрифта (H1 &gt; body), жирность, акцентный цвет/контраст, отступы и позиция сверху.</div>
+      <div class="q"><span class="tag">В31</span> <b>Well-formedness XML:</b> 1) Ровно 1 корень; 2) Все теги закрыты (<code>&lt;br/&gt;</code>); 3) <b>Регистрозависим</b> (<code>&lt;A&gt; ≠ &lt;a&gt;</code>); 4) Без перехлёста тегов; 5) Атрибуты в кавычках.</div>
+      <div class="p"><span class="tag ptag">П6</span> <b>Таблица расписания (colspan/rowspan):</b> thead/tbody, объединение ячеек, border-collapse: collapse.<pre>&lt;table style=&quot;border-collapse:collapse&quot; border=&quot;1&quot;&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Время&lt;/th&gt;&lt;th&gt;Пн&lt;/th&gt;&lt;th&gt;Вт&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;9:00&lt;/td&gt;&lt;td rowspan=&quot;2&quot;&gt;ИРВР&lt;/td&gt;&lt;td&gt;БД&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;10:40&lt;/td&gt;&lt;td&gt;Обед&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td colspan=&quot;3&quot;&gt;Самоподготовка&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre></div>
+    </div>
+    <div class="card ticket skip" id="b7" data-q="билет 7 color contrast ratio (wcag) xml namespace (xmlns:xsi) не тянуть — пуш на github">
+      <div class="th"><span>Билет №7</span><span class="bad">НЕ ТЯНУТЬ</span></div>
+      <div class="q"><span class="tag">В7</span> <b>Color Contrast Ratio (WCAG):</b> Отношение яркости текста к фону (1:1..21:1). Стандарты WCAG: <b>AA ≥ 4.5:1</b> (обычный текст) / <b>3:1</b> (крупный), <b>AAA ≥ 7:1</b>.</div>
+      <div class="q"><span class="tag">В32</span> <b>XML Namespace (xmlns:xsi):</b> Пространства имён убирают конфликт одинаковых тегов из разных схем. <code>xmlns:xsi</code> подключает стандарт XSD-атрибутов (<code>xsi:noNamespaceSchemaLocation</code>).</div>
+      <div class="p"><span class="tag ptag">П7</span> <b>НЕ ТЯНУТЬ — Пуш на GitHub:</b> git init, .gitignore, commit, push.</div>
+    </div>
+    <div class="card ticket " id="b8" data-q="билет 8 паттерны навигации атрибуты в dtd форма регистрации html5">
+      <div class="th"><span>Билет №8</span></div>
+      <div class="q"><span class="tag">В8</span> <b>Паттерны навигации:</b> <b>Хлебные крошки</b> — глубокая иерархия (каталог/товар); <b>Sidebar</b> — админки/дашборды; <b>Tab-bar</b> — мобильные приложения (3–5 главных вкладок внизу).</div>
+      <div class="q"><span class="tag">В33</span> <b>Атрибуты в DTD:</b> <code>#REQUIRED</code> — обязательный, <code>#IMPLIED</code> — опциональный, <code>#FIXED</code> — фиксированное значение.<br><code>&lt;!ATTLIST book id ID #REQUIRED&gt;</code> — у <code>&lt;book&gt;</code> обязан быть уникальный атрибут <code>id</code>.</div>
+      <div class="p"><span class="tag ptag">П8</span> <b>Форма регистрации HTML5:</b> ФИО, Email, Телефон (pattern), Пароль, radio пола, checkbox согласия, Submit/Reset.<pre>&lt;form&gt;
+  &lt;input required placeholder=&quot;ФИО&quot;&gt;
+  &lt;input type=&quot;email&quot; required placeholder=&quot;Email&quot;&gt;
+  &lt;input type=&quot;tel&quot; pattern=&quot;\+375[0-9]{9}&quot; required&gt;
+  &lt;input type=&quot;password&quot; minlength=&quot;6&quot; required&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;g&quot; value=&quot;m&quot; required&gt; М&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;g&quot; value=&quot;f&quot;&gt; Ж&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot; required&gt; Согласен&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;OK&lt;/button&gt;&lt;button type=&quot;reset&quot;&gt;Сброс&lt;/button&gt;
+&lt;/form&gt;</pre></div>
+    </div>
+    <div class="card ticket " id="b9" data-q="билет 9 семантические теги простые типы xsd страница с &lt;iframe&gt;">
+      <div class="th"><span>Билет №9</span></div>
+      <div class="q"><span class="tag">В9</span> <b>Семантические теги:</b> <code>&lt;article&gt;</code> — самостоятельный блок/карточка/новость; <code>&lt;aside&gt;</code> — боковая панель; <code>&lt;figure&gt;</code> — контейнер иллюстрации; <code>&lt;figcaption&gt;</code> — подпись к ней.</div>
+      <div class="q"><span class="tag">В34</span> <b>Простые типы XSD:</b> <code>xs:boolean</code> (true/false), <code>xs:decimal</code> (точные десятичные числа), <code>xs:time</code> (ЧЧ:ММ:СС), <code>xs:gYear</code> (год ГГГГ, напр. 2026).</div>
+      <div class="p"><span class="tag ptag">П9</span> <b>Страница с &lt;iframe&gt;:</b> Описание + iframe без рамки (border: 0) с независимой прокруткой.<pre>&lt;iframe src=&quot;inner.html&quot; style=&quot;width:100%;height:300px;border:0&quot;&gt;&lt;/iframe&gt;</pre></div>
+    </div>
+    <div class="card ticket " id="b10" data-q="билет 10 id vs class restriction в xsd горизонтальное меню css">
+      <div class="th"><span>Билет №10</span></div>
+      <div class="q"><span class="tag">В10</span> <b>id vs class:</b> <code>id</code> уникален на странице, у тега только один <code>id</code>. <code>class</code> многоразовый, у одного тега может быть сколько угодно классов через пробел.</div>
+      <div class="q"><span class="tag">В35</span> <b>Restriction в XSD:</b> Ограничения базового типа: <code>minLength</code>/<code>maxLength</code>, <code>minInclusive</code>/<code>maxInclusive</code>, <code>pattern</code>.<pre>&lt;xs:restriction base="xs:integer"&gt;
+  &lt;xs:minInclusive value="18"/&gt;
+  &lt;xs:maxInclusive value="99"/&gt;
+&lt;/xs:restriction&gt;</pre></div>
+      <div class="p"><span class="tag ptag">П10</span> <b>Горизонтальное меню CSS:</b> ul/li, list-style: none, display: flex, :hover и .active.<pre>.nav { list-style:none; display:flex; gap:12px; padding:0; }
+.nav a { padding:8px 14px; text-decoration:none; color:#222; }
+.nav a:hover, .nav a.active { background:#2e7d32; color:#fff; }</pre></div>
+    </div>
+    <div class="card ticket " id="b11" data-q="билет 11 абсолютные и относительные пути xs:sequence / xs:all / xs:choice плавающая кнопка «наверх»">
+      <div class="th"><span>Билет №11</span></div>
+      <div class="q"><span class="tag">В11</span> <b>Абсолютные и относительные пути:</b> <code>../images/logo.png</code> — относительный (на папку вверх от текущего файла); <code>/assets/css/style.css</code> — от корня сайта; <code>https://...</code> — абсолютный URL.</div>
+      <div class="q"><span class="tag">В36</span> <b>xs:sequence / xs:all / xs:choice:</b> <code>xs:sequence</code> — строгий порядок тегов.<br><code>xs:all</code> — любой порядок (каждый 0 или 1 раз).<br><code>xs:choice</code> — только один из перечисленных.</div>
+      <div class="p"><span class="tag ptag">П11</span> <b>Плавающая кнопка «Наверх»:</b> position: fixed в углу + window.scrollTo({top: 0, behavior: &#x27;smooth&#x27;}).<pre>&lt;button id=&quot;top&quot; style=&quot;position:fixed;right:20px;bottom:20px&quot;&gt;Наверх&lt;/button&gt;
+&lt;script&gt;top.onclick = () =&gt; window.scrollTo({top:0, behavior:&quot;smooth&quot;});&lt;/script&gt;</pre></div>
+    </div>
+    <div class="card ticket " id="b12" data-q="билет 12 &amp;lt;meta charset=&#x27;utf-8&#x27;&amp;gt; xpath запрос сетка 3 карточек (grid/flex)">
+      <div class="th"><span>Билет №12</span></div>
+      <div class="q"><span class="tag">В12</span> <b>&lt;meta charset='UTF-8'&gt;:</b> Задаёт кодировку страницы. Без него или при неверной кодировке кириллица ломается в «кракозябры».</div>
+      <div class="q"><span class="tag">В37</span> <b>XPath запрос:</b> <code>//book[@category='fiction']/title</code> — находит на любой глубине (<code>//</code>) все теги <code>&lt;book&gt;</code> с атрибутом <code>category="fiction"</code> и возвращает их дочерние <code>&lt;title&gt;</code>.</div>
+      <div class="p"><span class="tag ptag">П12</span> <b>Сетка 3 карточек (Grid/Flex):</b> 3 в ряд с gap, одинаковая высота.<pre>.grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+.card { display:flex; flex-direction:column; justify-content:space-between; border:1px solid #ccc; padding:12px; }</pre></div>
+    </div>
+    <div class="card ticket " id="b13" data-q="билет 13 атрибут alt у &amp;lt;img&amp;gt; xsl:value-of vs xsl:copy-of адаптивное меню (@media)">
+      <div class="th"><span>Билет №13</span></div>
+      <div class="q"><span class="tag">В13</span> <b>Атрибут alt у &lt;img&gt;:</b> Текст вместо сломанной картинки, для SEO и скринридеров. Отсутствие — ошибка W3C. Пустой <code>alt=""</code> говорит скринридеру пропустить декор.</div>
+      <div class="q"><span class="tag">В38</span> <b>xsl:value-of vs xsl:copy-of:</b> <code>xsl:value-of</code> вытаскивает <b>только текст</b> узла (без тегов). <code>xsl:copy-of</code> копирует <b>весь узел целиком</b> с тегами и детьми.</div>
+      <div class="p"><span class="tag ptag">П13</span> <b>Адаптивное меню (@media):</b> &gt;768px строка, &lt;768px колонка + крупные padding.<pre>.menu { display:flex; gap:12px; }
+@media (max-width:768px) {
+  .menu { flex-direction:column; }
+  .menu a { padding:12px; font-size:18px; }
+}</pre></div>
+    </div>
+    <div class="card ticket " id="b14" data-q="билет 14 псевдоэлементы ::before и ::after parameterized templates (xslt) css-спиннер (@keyframes) + transition">
+      <div class="th"><span>Билет №14</span></div>
+      <div class="q"><span class="tag">В14</span> <b>Псевдоэлементы ::before и ::after:</b> Добавляют виртуальный декор до/после контента тега без правки HTML. Обязателен <code>content</code>:<pre>.req::after { content: ' *'; color: red; }</pre></div>
+      <div class="q"><span class="tag">В39</span> <b>Parameterized Templates (XSLT):</b> Параметры шаблона через <code>&lt;xsl:param name="x"/&gt;</code> и передача через <code>&lt;xsl:with-param&gt;</code> — чтобы переиспользовать шаблон с разными данными.</div>
+      <div class="p"><span class="tag ptag">П14</span> <b>CSS-спиннер (@keyframes) + transition:</b> Бесконечное линейное вращение + transition на кнопке.<pre>.spin { width:40px; height:40px; border:4px solid #ddd; border-top-color:#2e7d32; border-radius:50%; animation:s 1s linear infinite; }
+@keyframes s { to { transform:rotate(360deg); } }
+.btn { background:#333; color:#fff; transition:background .3s; }
+.btn:hover { background:#2e7d32; }</pre></div>
+    </div>
+    <div class="card ticket " id="b15" data-q="билет 15 специфичность css xsl:sort в xslt xml-документ данных">
+      <div class="th"><span>Билет №15</span></div>
+      <div class="q"><span class="tag">В15</span> <b>Специфичность CSS:</b> Считаем <code>(id, классы/атрибуты, теги)</code>:<br><code>#header .nav li a</code> = <b>(1, 1, 2)</b><br><code>.nav ul li.active</code> = <b>(0, 2, 2)</b><br>Победит <b>первый</b> — 1 ID бьёт любое число классов.</div>
+      <div class="q"><span class="tag">В40</span> <b>xsl:sort в XSLT:</b> Сортировка внутри <code>for-each</code> / <code>apply-templates</code>. По фамилии А–Я, затем по возрасту убыв.:<pre>&lt;xsl:sort select="surname" order="ascending"/&gt;
+&lt;xsl:sort select="age" data-type="number" order="descending"/&gt;</pre></div>
+      <div class="p"><span class="tag ptag">П15</span> <b>XML-документ данных:</b> Декларация, 1 корень, дочерние записи без ошибок.<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;books&gt;
+  &lt;book id=&quot;1&quot;&gt;&lt;title&gt;JS&lt;/title&gt;&lt;year&gt;2021&lt;/year&gt;&lt;/book&gt;
+  &lt;book id=&quot;2&quot;&gt;&lt;title&gt;CSS&lt;/title&gt;&lt;year&gt;2022&lt;/year&gt;&lt;/book&gt;
+&lt;/books&gt;</pre></div>
+    </div>
+    <div class="card ticket " id="b16" data-q="билет 16 position: relative / absolute / fixed / sticky hoisting функций в js xml + внутренняя dtd">
+      <div class="th"><span>Билет №16</span></div>
+      <div class="q"><span class="tag">В16</span> <b>position: relative / absolute / fixed / sticky:</b> <code>relative</code> — сдвиг от себя, место остаётся; <code>absolute</code> — вне потока от ближайшего позиционированного родителя; <code>fixed</code> — прибит к окну; <b><code>sticky</code></b> — остаётся в потоке и липнет только внутри своего родителя.</div>
+      <div class="q"><span class="tag">В41</span> <b>Hoisting функций в JS:</b> <b>Function Declaration</b> (<code>function f(){}</code>) всплывает целиком — можно звать до объявления. <b>Function Expression</b> (<code>const f = () =&gt; {}</code>) не всплывает как функция (ошибка).</div>
+      <div class="p"><span class="tag ptag">П16</span> <b>XML + внутренняя DTD:</b> DOCTYPE с &lt;!ELEMENT&gt; и &lt;!ATTLIST&gt;.<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE books [
+  &lt;!ELEMENT books (book+)&gt;
+  &lt;!ELEMENT book (title, year)&gt;
+  &lt;!ATTLIST book id ID #REQUIRED&gt;
+  &lt;!ELEMENT title (#PCDATA)&gt;
+  &lt;!ELEMENT year (#PCDATA)&gt;
+]&gt;
+&lt;books&gt;&lt;book id=&quot;b1&quot;&gt;&lt;title&gt;JS&lt;/title&gt;&lt;year&gt;2021&lt;/year&gt;&lt;/book&gt;&lt;/books&gt;</pre></div>
+    </div>
+    <div class="card ticket " id="b17" data-q="билет 17 overflow-x / overflow-y map, filter, reduce xsd-схема с ограничениями">
+      <div class="th"><span>Билет №17</span></div>
+      <div class="q"><span class="tag">В17</span> <b>overflow-x / overflow-y:</b> Что делать с вылезшим контентом: <code>visible</code> (торчит), <code>hidden</code> (обрезать), <code>scroll</code> (всегда скроллбар), <code>auto</code> (скроллбар только при переполнении).</div>
+      <div class="q"><span class="tag">В42</span> <b>map, filter, reduce:</b> Не меняют исходный массив:<br><code>map</code> — преобразует каждый (поднять цену: <code>a.map(x =&gt; x.p * 1.1)</code>)<br><code>filter</code> — отбирает (<code>a.filter(x =&gt; x.cat === 'JS')</code>)<br><code>reduce</code> — сворачивает в сумму (<code>a.reduce((s, x) =&gt; s + x.p, 0)</code>)</div>
+      <div class="p"><span class="tag ptag">П17</span> <b>XSD-схема с ограничениями:</b> complexType + restriction (minLength/maxLength, minInclusive/maxInclusive).<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;&gt;
+  &lt;xs:element name=&quot;books&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;
+    &lt;xs:element name=&quot;book&quot; maxOccurs=&quot;unbounded&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;title&quot;&gt;&lt;xs:simpleType&gt;&lt;xs:restriction base=&quot;xs:string&quot;&gt;&lt;xs:maxLength value=&quot;50&quot;/&gt;&lt;/xs:restriction&gt;&lt;/xs:simpleType&gt;&lt;/xs:element&gt;
+      &lt;xs:element name=&quot;year&quot;&gt;&lt;xs:simpleType&gt;&lt;xs:restriction base=&quot;xs:integer&quot;&gt;&lt;xs:minInclusive value=&quot;1900&quot;/&gt;&lt;xs:maxInclusive value=&quot;2030&quot;/&gt;&lt;/xs:restriction&gt;&lt;/xs:simpleType&gt;&lt;/xs:element&gt;
+    &lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;
+  &lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;
+&lt;/xs:schema&gt;</pre></div>
+    </div>
+    <div class="card ticket " id="b18" data-q="билет 18 z-index и stacking context callback и callback hell xslt: xml → html таблица">
+      <div class="th"><span>Билет №18</span></div>
+      <div class="q"><span class="tag">В18</span> <b>z-index и Stacking Context:</b> <code>position+z-index</code>, <code>opacity &lt; 1</code>, <code>transform</code>, <code>filter</code> создают новый контекст наложения. Ребёнок с <code>z-index: 9999</code> внутри родителя с <code>z-index: 1</code> всё равно ниже соседа с <code>z-index: 2</code>.</div>
+      <div class="q"><span class="tag">В43</span> <b>Callback и Callback Hell:</b> Коллбэк — функция, переданная в другую для вызова позже. <b>Callback Hell</b> — глубокая вложенная «пирамида» из коллбэков при цепочке запросов. Лечится через <code>Promise</code> и <code>async/await</code>.</div>
+      <div class="p"><span class="tag ptag">П18</span> <b>XSLT: XML → HTML таблица:</b> Файл .xsl + xsl:for-each → table + привязка &lt;?xml-stylesheet?&gt;.<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;xsl:stylesheet version=&quot;1.0&quot; xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot;&gt;
+  &lt;xsl:template match=&quot;/&quot;&gt;&lt;html&gt;&lt;body&gt;&lt;table border=&quot;1&quot;&gt;
+    &lt;tr&gt;&lt;th&gt;Название&lt;/th&gt;&lt;th&gt;Год&lt;/th&gt;&lt;/tr&gt;
+    &lt;xsl:for-each select=&quot;books/book&quot;&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;xsl:value-of select=&quot;title&quot;/&gt;&lt;/td&gt;&lt;td&gt;&lt;xsl:value-of select=&quot;year&quot;/&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/xsl:for-each&gt;
+  &lt;/table&gt;&lt;/body&gt;&lt;/html&gt;&lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</pre></div>
+    </div>
+    <div class="card ticket " id="b19" data-q="билет 19 vendor prefixes settimeout и setinterval подключить js (defer) + dom">
+      <div class="th"><span>Билет №19</span></div>
+      <div class="q"><span class="tag">В19</span> <b>Vendor Prefixes:</b> <code>-webkit-</code>, <code>-moz-</code>, <code>-ms-</code> — префиксы экспериментальных свойств. Вручную почти не нужны: свойства стандартизированы, остальное ставит Autoprefixer.</div>
+      <div class="q"><span class="tag">В44</span> <b>setTimeout и setInterval:</b> <code>setTimeout</code> — 1 раз через паузу; <code>setInterval</code> — циклически. Остановка:<pre>const id = setInterval(fn, 1000);
+clearInterval(id);</pre></div>
+      <div class="p"><span class="tag ptag">П19</span> <b>Подключить JS (defer) + DOM:</b> script defer, querySelector, textContent, style.background, console.log.<pre>&lt;script src=&quot;script.js&quot; defer&gt;&lt;/script&gt;
+// script.js:
+const el = document.querySelector(&quot;#box&quot;);
+el.textContent = &quot;Готово&quot;;
+el.style.background = &quot;#c8e6c9&quot;;
+console.log(&quot;Updated&quot;);</pre></div>
+    </div>
+    <div class="card ticket " id="b20" data-q="билет 20 .gitignore event loop список из массива (foreach + appendchild)">
+      <div class="th"><span>Билет №20</span></div>
+      <div class="q"><span class="tag">В20</span> <b>.gitignore:</b> Список игнорируемых Git файлов. В фронтенде: <code>node_modules/</code>, <code>dist/</code>, <code>build/</code>, <code>.env</code>, <code>*.log</code>.</div>
+      <div class="q"><span class="tag">В45</span> <b>Event Loop:</b> 1) Синхронный <b>Call Stack</b> → 2) <b>ВСЕ микрозадачи</b> (<code>Promise.then</code>, <code>async/await</code>) → 3) <b>1 макрозадача</b> (<code>setTimeout</code>, DOM-событие) + рендер → повтор.</div>
+      <div class="p"><span class="tag ptag">П20</span> <b>Список из массива (forEach + appendChild):</b> Массив объектов → ul → li.<pre>const arr = [{name:&quot;JS&quot;}, {name:&quot;CSS&quot;}];
+const ul = document.querySelector(&quot;#list&quot;);
+arr.forEach(x =&gt; {
+  const li = document.createElement(&quot;li&quot;);
+  li.textContent = x.name;
+  ul.appendChild(li);
+});</pre></div>
+    </div>
+    <div class="card ticket " id="b21" data-q="билет 21 pull request и code review объект navigator калькулятор на js">
+      <div class="th"><span>Билет №21</span></div>
+      <div class="q"><span class="tag">В21</span> <b>Pull Request и Code Review:</b> PR — запрос на слияние ветки в <code>main</code>. Процесс: открыть PR → CI/тесты → ревью diff коллегами → правки → approve → merge.</div>
+      <div class="q"><span class="tag">В46</span> <b>Объект navigator:</b> Инфа о браузере: <code>userAgent</code>, <code>language</code>, <code>onLine</code>, <code>clipboard</code>. Проверка буфера: <code>if (navigator.clipboard) { ... }</code>.</div>
+      <div class="p"><span class="tag ptag">П21</span> <b>Калькулятор на JS:</b> 2 инпута, select (+,-,*,/), кнопка =, вывод в div (без alert).<pre>btn.onclick = () =&gt; {
+  const a = +n1.value, b = +n2.value, op = sel.value;
+  const res = op===&quot;+&quot;?a+b : op===&quot;-&quot;?a-b : op===&quot;*&quot;?a*b : b?a/b:&quot;На 0!&quot;;
+  out.textContent = res;
+};</pre></div>
+    </div>
+    <div class="card ticket " id="b22" data-q="билет 22 git branch -d vs -d history api таймер обратного отсчёта">
+      <div class="th"><span>Билет №22</span></div>
+      <div class="q"><span class="tag">В22</span> <b>git branch -d vs -D:</b> <code>-d</code> — безопасное удаление (только если ветка уже смержена). <code>-D</code> — принудительное удаление даже с несмерженными коммитами.</div>
+      <div class="q"><span class="tag">В47</span> <b>History API:</b> <code>pushState()</code> меняет URL и добавляет запись в историю <b>без перезагрузки</b>; <code>replaceState()</code> заменяет текущую запись. А <code>location.href</code> полностью перезагружает страницу.</div>
+      <div class="p"><span class="tag ptag">П22</span> <b>Таймер обратного отсчёта:</b> Date + setInterval 1000ms → 4 span.<pre>const end = new Date(&quot;2027-01-01T00:00:00&quot;);
+const t = setInterval(() =&gt; {
+  const d = Math.max(0, end - new Date());
+  days.textContent = Math.floor(d / 86400000);
+  hrs.textContent = Math.floor(d / 3600000) % 24;
+  mins.textContent = Math.floor(d / 60000) % 60;
+  secs.textContent = Math.floor(d / 1000) % 60;
+  if (!d) clearInterval(t);
+}, 1000);</pre></div>
+    </div>
+    <div class="card ticket " id="b23" data-q="билет 23 merge conflict console.log / warn / error выпадающее меню на jquery">
+      <div class="th"><span>Билет №23</span></div>
+      <div class="q"><span class="tag">В23</span> <b>Merge Conflict:</b> Две ветки правили одни и те же строки. Git ставит маркеры <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Выбираем нужный код, убираем маркеры → <code>git add</code> → <code>git commit</code>.</div>
+      <div class="q"><span class="tag">В48</span> <b>console.log / warn / error:</b> <code>log</code> — обычный белый вывод; <code>warn</code> — жёлтый с треугольником; <code>error</code> — красный со стек-трейсом. В DevTools фильтруются по уровню.</div>
+      <div class="p"><span class="tag ptag">П23</span> <b>Выпадающее меню на jQuery:</b> hover → slideDown / slideUp.<pre>$(&quot;.menu &gt; li&quot;).hover(
+  function(){ $(this).children(&quot;ul&quot;).stop(true,true).slideDown(200); },
+  function(){ $(this).children(&quot;ul&quot;).stop(true,true).slideUp(200); }
+);</pre></div>
+    </div>
+    <div class="card ticket " id="b24" data-q="билет 24 html-форма: get vs post strict mode (&#x27;use strict&#x27;) загрузка json через fetch api">
+      <div class="th"><span>Билет №24</span></div>
+      <div class="q"><span class="tag">В24</span> <b>HTML-форма: GET vs POST:</b> <b>GET</b> — данные в URL (<code>?q=1</code>), кэшируется, для поиска/фильтров. <b>POST</b> — данные в теле HTTP-запроса, без лимита длины, для паролей и отправки форм.</div>
+      <div class="q"><span class="tag">В49</span> <b>Strict Mode ('use strict'):</b> Включает строгие проверки: запрещает необъявленные переменные (<code>x = 5</code> → ReferenceError), дубли параметров, удаление переменных; <code>this</code> в обычной функции = <code>undefined</code>.</div>
+      <div class="p"><span class="tag ptag">П24</span> <b>Загрузка JSON через Fetch API:</b> fetch(&#x27;data.json&#x27;) → .json() → рендер + .catch().<pre>fetch(&quot;data.json&quot;)
+  .then(r =&gt; { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data =&gt; data.forEach(x =&gt; { const li = document.createElement(&quot;li&quot;); li.textContent = x.title; list.appendChild(li); }))
+  .catch(e =&gt; err.textContent = &quot;Ошибка: &quot; + e.message);</pre></div>
+    </div>
+    <div class="card ticket " id="b25" data-q="билет 25 типы input в html5 coercion: &#x27;5&#x27; + 2 vs &#x27;5&#x27; * 2 тема в localstorage">
+      <div class="th"><span>Билет №25</span></div>
+      <div class="q"><span class="tag">В25</span> <b>Типы input в HTML5:</b> <code>date</code>, <code>range</code>, <code>color</code>, <code>email</code>, <code>url</code>. Браузер сам валидирует формат и атрибуты <code>required</code>, <code>min</code>, <code>max</code>, <code>pattern</code> без JS.</div>
+      <div class="q"><span class="tag">В50</span> <b>Coercion: '5' + 2 vs '5' * 2:</b> Явное (<code>Number('5')</code>) и неявное (coercion).<br><code>"5" + 2 === "52"</code> — <code>+</code> склеивает строку.<br><code>"5" * 2 === 10</code> — <code>*</code> приводит строку к числу.</div>
+      <div class="p"><span class="tag ptag">П25</span> <b>Тема в localStorage:</b> Кнопка переключения + сохранение + чтение после F5.<pre>if (localStorage.getItem(&quot;theme&quot;) === &quot;dark&quot;) document.body.classList.add(&quot;dark&quot;);
+btn.onclick = () =&gt; {
+  const d = document.body.classList.toggle(&quot;dark&quot;);
+  localStorage.setItem(&quot;theme&quot;, d ? &quot;dark&quot; : &quot;light&quot;);
+};</pre></div>
+    </div>
+</div>
+
+<script>
+let cur='min';
+function show(w){
+  cur=w;
+  document.getElementById('sec-min').classList.toggle('hide', w!=='min');
+  document.getElementById('sec-bil').classList.toggle('hide', w!=='bil');
+  document.getElementById('tMin').classList.toggle('on', w==='min');
+  document.getElementById('tB').classList.toggle('on', w==='bil');
+  filt();
+}
+function filt(){
+  const v=document.getElementById('q').value.trim().toLowerCase();
+  document.querySelectorAll('#sec-'+cur+' .card').forEach(c=>{
+    const txt=(c.dataset.q+' '+c.textContent).toLowerCase();
+    c.style.display=!v||txt.includes(v)?'':'none';
+  });
+}
+</script></body></html>

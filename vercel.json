@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/shittto.html", "destination": "/", "permanent": true }
+  ]
+}
